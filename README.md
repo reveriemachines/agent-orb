@@ -2,6 +2,8 @@
 
 An animated presence for a voice agent, with live captions above it. The form shows what the agent is doing (idle, listening, thinking, speaking, muted) and moves with the sound. The captions show only the most recent words, then dissolve.
 
+**[Live demo](https://reveriemachines.github.io/agent-orb/)**
+
 Plain JavaScript and WebGL2. No dependencies and no build step.
 
 | File | What it is |
@@ -134,3 +136,7 @@ Any of these can be changed later with `orb.set({ ... })` or `captions.set({ ...
 - **It gives way when the GPU is busy.** If frames slip, for example while a local model is generating, it lowers its resolution and recovers later. Muted stops drawing completely.
 - **Reduced motion is respected** in both files.
 - **Font:** the demo uses Albert Sans from Google Fonts, so it needs a connection for that. `captions.js` uses whatever font the page uses.
+
+## License
+
+[MIT](LICENSE)
