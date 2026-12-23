@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bg="light">
 <head>
 <meta charset="utf-8">
 <title>Agent orb captions</title>
@@ -101,7 +101,7 @@ const $ = id => document.getElementById(id), cap = t => t[0].toUpperCase() + t.s
 const FORMS = ['flock', 'drift', 'duet', 'orbit', 'ribbon', 'bloom', 'vortex', 'stream', 'silk', 'halo', 'dust', 'mixed'];
 const EACH = { idle: 'glacier', listening: 'lagoon', thinking: 'orchid', speaking: 'ember' };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let cfg = { form: 'flock', palette: 'tide', bg: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', size: 21, linger: 5 };
+let cfg = { form: 'flock', palette: 'tide', bg: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', size: 21, linger: 5 };
 try { cfg = { ...cfg, ...JSON.parse(localStorage.getItem('agent-orb-captions') || '{}') }; } catch {}
 if (!FORMS.includes(cfg.form)) cfg.form = 'flock';
 if (cfg.palette !== 'each' && !PALETTES[cfg.palette]) cfg.palette = 'tide';
