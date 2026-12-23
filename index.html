@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agent orb captions</title>
+<meta name="claude:search" content="An example of live captions for a voice assistant with an animated form, such as a flock of dots or a ribbon of light. A sample conversation plays: your words appear as you say them and sink into the form, and the reply rises out of it a phrase at a time. Choose the form, colors, text size and background, or type your own words. Large glowing animation with one or two lines of text above it.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;450;500;650&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b0c0f;--ink:#f1efe9;--dim:#a5a6a8;--line:#2a2c31;--field:#16181c;--a:#17dccb}
+:root[data-bg=light]{color-scheme:light;--bg:#f3f1ec;--ink:#15171b;--dim:#5c5f64;--line:#d5d1c8;--field:#fffdf8}
+*{box-sizing:border-box;min-width:0}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Albert Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:650;line-height:1.1;margin:0;letter-spacing:-.01em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+[hidden]{display:none!important}
+pre{margin:0;overflow-x:auto;background:var(--field);border-radius:10px;padding:16px;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace}
+.seg{display:flex;gap:2px;background:var(--field);border-radius:12px;padding:4px}
+.seg button{flex:1 1 auto;min-height:40px;border:0;border-radius:9px;background:none;color:var(--dim);cursor:pointer;padding:0 13px;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:500}
+.plain{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:12px;background:none;cursor:pointer}
+.plain:hover{border-color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;min-height:100vh}
+.stage{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto minmax(0,1fr) auto;justify-items:center;padding:24px 24px 28px;position:sticky;top:0;height:100vh;align-self:start}
+.stage h1{justify-self:start;font-size:20px}
+#words{grid-row:3;width:100%;height:5.6em;font-weight:450;line-height:1.38;position:relative;z-index:1}
+#orb{grid-row:4;width:min(100%,58vh,680px);aspect-ratio:1;margin-top:-1.5vh}
+.run{grid-row:6;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+#now{color:var(--dim);min-width:6em}
+aside{border-left:1px solid var(--line);padding:24px;display:grid;gap:20px;align-content:start}
+.f{border:0;padding:0;margin:0;display:grid;gap:8px;align-content:start}
+.f>legend,.f>label{padding:0;margin-bottom:8px;color:var(--dim);font-size:14px}
+.f>label{display:flex;justify-content:space-between;margin:0}
+#form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#form button{padding:0 4px}
+.pal{display:grid;grid-template-columns:repeat(5,44px);justify-content:space-between;gap:10px}
+.pal button{width:44px;height:44px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.pal button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+#each[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:76px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);line-height:1.4}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two .plain{padding:0 8px}
+input[type=range]{width:100%;height:28px;accent-color:var(--a);margin:0}
+@media(max-width:899px){
+ main{display:block}
+ .stage{position:static;height:auto;padding:18px 16px 24px;grid-template-rows:auto 0 auto auto 0 auto}
+ #orb{width:min(100%,50vh,480px)}
+ aside{border:0;border-top:1px solid var(--line);grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));padding:24px 16px}
+}
+</style>
+<main>
+ <section class="stage" aria-label="Preview">
+  <h1>Agent orb captions</h1>
+  <div id="words"></div>
+  <div id="orb"></div>
+  <div class="run"><button class="plain" id="play">Pause</button><span id="now">Idle</span></div>
+ </section>
+ <aside aria-label="Settings">
+  <fieldset class="f"><legend>Form</legend><div class="seg" id="form"></div></fieldset>
+  <fieldset class="f"><legend>Colors</legend><div class="pal" id="pal"></div>
+   <button type="button" class="plain" id="each">A different set for each state</button></fieldset>
+  <fieldset class="f"><legend>Page background</legend><div class="seg" id="bg"></div></fieldset>
+  <div class="f"><label for="size">Text size <output id="sizev"></output></label><input type="range" id="size" min="15" max="30" step="1"></div>
+  <div class="f"><label for="linger">Last words stay for <output id="lingerv"></output></label><input type="range" id="linger" min="1" max="12" step="1"></div>
+  <div class="f"><label for="own">Try your own words</label>
+   <textarea id="own">Remind me to move the car before the street gets swept on Thursday.</textarea>
+   <div class="two"><button type="button" class="plain" id="you">You say it</button><button type="button" class="plain" id="it">It says it</button></div></div>
+ </aside>
+</main>
+<style>
+.wire{border-top:1px solid var(--line);padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.wire>div{max-width:1140px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px 40px}
+.wire h2{font-size:32px;grid-column:1/-1}
+.wire h3{margin:0 0 10px;font-size:17px;font-weight:650;display:flex;justify-content:space-between;align-items:center;min-height:44px}
+</style>
+<section class="wire"><div>
+ <h2>Put it in your page</h2>
+ <div><h3>Your current settings <button class="plain" id="copy">Copy</button></h3><pre id="code"></pre></div>
+ <div><h3>Send it the text</h3><pre>// speech to text: every partial result, then the final one
+captions.user('set a time or');
+captions.user('Set a timer.', { final: true });
+
+// the reply: the whole text so far, as it streams in
+captions.agent('One timer, ');
+captions.agent('One timer, set.', { final: true });
+
+// if your voice engine reports how far it has got,
+// pass that and the words follow it exactly
+captions.agent(reply, { spoken: charactersSpoken });</pre></div>
+</div></section>
+<script type="module">
+import { createOrb, PALETTES } from './orb.js';
+import { createCaptions } from './captions.js';
+const $ = id => document.getElementById(id), cap = t => t[0].toUpperCase() + t.slice(1);
+const FORMS = ['flock', 'drift', 'duet', 'orbit', 'ribbon', 'bloom', 'vortex', 'stream', 'silk', 'halo', 'dust', 'mixed'];
+const EACH = { idle: 'glacier', listening: 'lagoon', thinking: 'orchid', speaking: 'ember' };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cfg = { form: 'flock', palette: 'tide', bg: document.documentElement.dataset.theme === 'light' ? 'light' : 'dark', size: 21, linger: 5 };
+try { cfg = { ...cfg, ...JSON.parse(localStorage.getItem('agent-orb-captions') || '{}') }; } catch {}
+if (!FORMS.includes(cfg.form)) cfg.form = 'flock';
+if (cfg.palette !== 'each' && !PALETTES[cfg.palette]) cfg.palette = 'tide';
+const look = () => ({ palette: cfg.palette === 'each' ? EACH : cfg.palette, onLight: cfg.bg === 'light' });
+
+/* the voice: a pulse for every syllable, so the form moves with the words */
+let beats = [];
+const syllables = w => Math.max(1, (w.toLowerCase().replace(/e\b/, '').match(/[aeiouy]+/g) || []).length);
+function utter(word) { const t = performance.now(); for (let i = 0; i < syllables(word); i++) beats.push({ t: t + i * 165, a: .5 + Math.random() * .5 }); }
+setInterval(() => {
+  const t = performance.now();
+  beats = beats.filter(b => t < b.t + 190);
+  if (/listening|speaking/.test(orb.state)) orb.setLevel(Math.max(0, ...beats.map(b => t < b.t ? 0 : Math.sin(Math.PI * (t - b.t) / 190) ** 1.2 * b.a)));
+}, 33);
+
+const orb = createOrb($('orb'), { form: cfg.form, ...look() });
+const captions = createCaptions($('words'), { ...look(), form: $('orb'), linger: cfg.linger, onWord: utter });
+function go(state) { orb.setState(state); captions.setState(state); $('now').textContent = cap(state); }
+
+/* a sample conversation. `heard` lists what the transcriber thought before it corrected itself */
+const TALK = [
+  { you: 'What’s the weather looking like tomorrow morning?', it: 'Cold and clear. Around twenty-eight degrees at eight, and dry until the evening.' },
+  { you: 'Set a timer for twelve minutes.', heard: { 2: 'time', 3: 'or' }, it: 'Twelve minutes, starting now.' },
+  { you: 'How does noise cancelling work?', heard: { 2: 'nose' }, it: 'It listens to the sound around you and plays the opposite wave at the same moment. The two cancel out, so a steady hum almost disappears. Voices are harder, because they change too quickly to predict.', cut: 24 },
+  { you: 'Okay, got it, thanks.', it: 'Any time.' },
+];
+let run = 0;
+const nap = (ms, me) => new Promise((ok, no) => setTimeout(() => (me === run ? ok() : no('stopped')), ms));
+async function youSay(text, heard = {}, me = run) {
+  go('listening'); await nap(700, me);
+  const words = text.split(/\s+/), rough = words.map(w => w.toLowerCase().replace(/[.,?!]/g, ''));
+  for (let i = 0; i < words.length; i++) {
+    utter(words[i]); await nap(210 + words[i].length * 26, me);
+    // a wrong guess stands until two more words have given it away
+    captions.user(rough.slice(0, i + 1).map((w, k) => (heard[k] && i < Math.max(...Object.keys(heard)) + 1 ? heard[k] : w)).join(' '));
+  }
+  await nap(520, me); captions.user(text, { final: true });
+}
+async function itSays(text, cut = 0, me = run) {
+  go('speaking');
+  const parts = text.split(/(?<=\s)/); // arrives in bursts, as from a model
+  for (let i = 0; i < parts.length; i += 3) { captions.agent(parts.slice(0, i + 3).join(''), { final: i + 3 >= parts.length }); await nap(90, me); }
+  for (let n = 0; captions.busy; n++) { await nap(60, me); if (cut && $('words').dataset.said >= cut) return true; }
+  await nap(500, me);
+}
+async function converse() {
+  const me = ++run;
+  $('play').textContent = 'Pause';
+  try {
+    for (;;) for (const t of TALK) {
+      await youSay(t.you, t.heard, me); go('thinking'); await nap(2300, me);
+      said = 0; $('words').dataset.said = 0;
+      if (await itSays(t.it, t.cut, me)) continue; // talked over
+      go('idle'); await nap(t === TALK.at(-1) ? 8000 : 3600, me);
+    }
+  } catch (e) { if (e !== 'stopped') throw e; }
+}
+let said = 0;
+captions.set({ onWord: w => { utter(w); $('words').dataset.said = ++said; } });
+const halt = () => { run++; $('play').textContent = 'Play the conversation'; };
+$('play').onclick = () => { if ($('play').textContent === 'Pause') { halt(); go('idle'); } else converse(); };
+const mine = async fn => { halt(); try { await fn(); } catch (e) { if (e !== 'stopped') throw e; } };
+$('you').onclick = () => mine(async () => { const t = $('own').value.trim(); if (t) { await youSay(t); go('thinking'); await nap(2600, run); go('idle'); } });
+$('it').onclick = () => mine(async () => { const t = $('own').value.trim(); if (t) { captions.clear(); await itSays(t); go('idle'); } });
+
+function group(id, names, key) {
+  $(id).innerHTML = names.map(n => `<button type="button" data-v="${n}">${cap(n)}</button>`).join('');
+  $(id).onclick = e => { const v = e.target.dataset.v; if (v) { cfg[key] = v; paint(); } };
+}
+group('form', FORMS, 'form'); group('bg', ['dark', 'light'], 'bg');
+$('pal').innerHTML = Object.entries(PALETTES).map(([n, c]) => `<button type="button" data-v="${n}" aria-label="${cap(n)}" title="${cap(n)}" style="background:conic-gradient(${c[1]},${c[3]},${c[2]},${c[0]},${c[1]})"></button>`).join('');
+$('pal').onclick = e => { const v = e.target.dataset.v; if (v) { cfg.palette = v; paint(); } };
+$('each').onclick = () => { cfg.palette = 'each'; paint(); };
+for (const k of ['size', 'linger']) $(k).oninput = () => { cfg[k] = +$(k).value; paint(); };
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('code').textContent); $('copy').textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('code')); $('copy').textContent = 'Selected'; }
+  setTimeout(() => { $('copy').textContent = 'Copy'; }, 1500);
+};
+function paint() {
+  const root = document.documentElement;
+  root.dataset.bg = cfg.bg; root.style.setProperty('--a', PALETTES[cfg.palette === 'each' ? 'glacier' : cfg.palette][1]);
+  orb.set({ form: cfg.form, ...look() }); captions.set({ ...look(), linger: cfg.linger });
+  $('words').style.fontSize = cfg.size + 'px';
+  for (const [id, v] of [['form', cfg.form], ['bg', cfg.bg], ['pal', cfg.palette]]) $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v));
+  $('each').setAttribute('aria-pressed', cfg.palette === 'each');
+  $('size').value = cfg.size; $('sizev').textContent = cfg.size + ' px'; $('linger').value = cfg.linger; $('lingerv').textContent = cfg.linger + ' s';
+  const p = cfg.palette === 'each' ? `{ ${Object.entries(EACH).map(([k, v]) => `${k}: '${v}'`).join(', ')} }` : `'${cfg.palette}'`;
+  $('code').textContent = `<div id="words" style="height:5.6em;font-size:${cfg.size}px"></div>
+<div id="orb" style="width:420px;height:420px"></div>
+<script type="module">
+  import { createOrb } from './orb.js';
+  import { createCaptions } from './captions.js';
+
+  const look = { palette: ${p}, onLight: ${cfg.bg === 'light'} };
+  const orbEl = document.querySelector('#orb');
+  const orb = createOrb(orbEl, { form: '${cfg.form}', ...look });
+  const captions = createCaptions(document.querySelector('#words'), { ...look, form: orbEl, linger: ${cfg.linger} });
+
+  // one call moves both
+  const setState = s => { orb.setState(s); captions.setState(s); };
+<\/script>`;
+  try { localStorage.setItem('agent-orb-captions', JSON.stringify(cfg)); } catch {}
+}
+paint();
+if (calm) $('play').textContent = 'Play the conversation'; else converse();
+document.documentElement.dataset.ready = '1';
+</script>
+</body>
+</html>
